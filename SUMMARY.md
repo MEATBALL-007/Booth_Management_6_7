@@ -1,22 +1,22 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-11-28_0034`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-11-29_0004`
 
 ## What I did
-- The prompt's `## Next task` was **empty**, and the plan's own Next task says no agent-pickable work is left, so this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked (anchored `^- \[x\]` count = 20, `^- \[ \]` = 0).
-- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-28_0024` (`e790a9a`). Commit: `chore(autopilot): carry tree from _2026-11-28_0024 (e790a9a)`.
-- I added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction is unchanged and still correct: a human has to choose the next piece of work.
-- No `src/` changes and no new `docs/autopilot/` file.
+- The prompt's `## Next task` was **empty**. The plan's own Next task says no work is left that an agent can pick up, so this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked: the anchored `^- \[x\]` count is 20 and `^- \[ \]` matches nothing.
+- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-28_0034` (`87189a1`), in commit `chore(autopilot): carry tree from _2026-11-28_0034 (87189a1)`.
+- I added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a human has to choose the next piece of work.
+- I made no `src/` changes and added no new `docs/autopilot/` file.
 
 ## Why
-- Without the carry, this branch would be identical to `main`. Its PR would propose a tree without the 59 test files and the audit docs, and merging it after a sibling PR would quietly delete them.
-- A whole-tree `checkout e790a9a -- .` was safe:
-  - `git merge-base HEAD e790a9a` returned HEAD, so the carry only adds to this branch.
-  - `--diff-filter=D` from the three earlier tips (`13bec24`, `a392fbd`, `75dab1b`) to `e790a9a` printed nothing, so the carried tree drops no file.
-  - `e790a9a` differs from `13bec24` only in `AUTOPILOT.md` and `SUMMARY.md`.
-- I added nothing under `docs/autopilot/`, so `HEAD:docs` stays at `ab2c756`, the value the next round compares against.
+- Without the carry, this branch would be identical to `main`. Its PR would propose a tree without the 59 test files and the audit docs.
+- A whole-tree `git checkout 87189a1 -- .` was safe:
+  - `git merge-base HEAD 87189a1` returned HEAD, so the carry only adds to this branch.
+  - `git diff --diff-filter=D HEAD 87189a1` printed nothing, so the carry drops no file.
+  - `87189a1` differs from the previous tip `e790a9a` only in `AUTOPILOT.md` and `SUMMARY.md`.
+- I added nothing under `docs/autopilot/`, so `HEAD:docs` stays at `ab2c756`. The next round compares against that value.
 
 ## Verification
-- `git diff --stat --cached e790a9a` before the commit and `git diff --stat e790a9a` after it both printed **nothing**.
-  - `HEAD:` = `ae9e9e5` (= `e790a9a:`)
+- `git diff --stat --cached 87189a1` before the commit and `git diff --stat 87189a1` after it both printed **nothing**.
+  - `HEAD:` = `f8e6cf9` (= `87189a1:`)
   - `HEAD:src` = `64301b9`
   - `HEAD:docs` = `ab2c756`
   - `main` is still `735de75`.
@@ -45,4 +45,4 @@
   - HQ presence rows can't be told apart
 - Matching hashes prove the carried source is *unchanged*. They do not prove it is *correct*.
 
-Post-docs Verify re-run (after docs commit `2d719f7`, both unpiped, separate calls): `npm test` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: pending (written after the docs commit).
