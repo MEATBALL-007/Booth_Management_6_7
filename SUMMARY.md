@@ -1,24 +1,25 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-11-29_0014`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-11-29_0024`
 
 ## What I did
 - The prompt's `## Next task` was **empty**. The plan's own Next task says no work is left that an agent can pick up, so this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked: the anchored `^- \[x\]` count is 20 and `^- \[ \]` matches nothing.
-- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-29_0004` (`5f06898`), in commit `chore(autopilot): carry tree from _2026-11-29_0004 (5f06898)`.
+- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-29_0014` (`b2a171f`), in commit `chore(autopilot): carry tree from _2026-11-29_0014 (b2a171f)`.
 - I added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a human has to choose the next piece of work.
 - I made no `src/` changes and added no new `docs/autopilot/` file.
 
 ## Why
 - Without the carry, this branch would be identical to `main`. Its PR would propose a tree without the 59 test files and the audit docs.
-- A whole-tree `git checkout 5f06898 -- .` was safe:
-  - `git merge-base HEAD 5f06898` returned HEAD, so the carry only adds to this branch.
-  - `git diff --diff-filter=D HEAD 5f06898` printed nothing, so the carry drops no file.
-  - `5f06898` differs from the previous tip `87189a1` only in `AUTOPILOT.md` and `SUMMARY.md` (`src` and `docs` tree hashes are equal).
+- A whole-tree `git checkout b2a171f -- .` was safe:
+  - `git merge-base HEAD b2a171f` returned HEAD, so the carry only adds to this branch.
+  - `git diff --diff-filter=D HEAD b2a171f` printed nothing, so the carry drops no file.
+  - `b2a171f` differs from the previous tip `5f06898` only in `AUTOPILOT.md` and `SUMMARY.md` (the diff excluding those two files was empty).
 - I added nothing under `docs/autopilot/`, so `HEAD:docs` stays at `ab2c756`. The next round compares against that value.
 
 ## Verification
-- `git diff --cached --quiet 5f06898` passed before the commit, so the staged tree was byte-identical to the tip.
-  - `HEAD:` = `ea4a0db` (= `5f06898:`)
+- `git diff --stat --cached b2a171f` printed nothing before the commit, so the staged tree was byte-identical to the tip.
+  - `HEAD:` = `bd7e389` (= `b2a171f:`)
   - `HEAD:src` = `64301b9`
   - `HEAD:docs` = `ab2c756`
+  - `main:src` = `5b6b233` (positive control: the hash discriminates)
   - `main` is still `735de75`.
 - `npm test` (unpiped) → **Test Files 59 passed (59) · Tests 453 passed (453)** → `TEST_OK`.
 - `npm run build` (unpiped, separate call) → `BUILD_OK`:
@@ -45,4 +46,4 @@
   - HQ presence rows can't be told apart
 - Matching hashes prove the carried source is *unchanged*. They do not prove it is *correct*.
 
-Post-docs Verify re-run (after docs commit `215d64d`, both unpiped, separate calls): `npm test` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: pending (filled in after the docs commit).
