@@ -1,22 +1,22 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-11-29_0034`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-11-30_0004`
 
 ## What I did
-- The prompt's `## Next task` was **empty**. The plan's own Next task says no work is left that an agent can pick up, so this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked: the anchored `^- \[x\]` count is 20 and `^- \[ \]` matches nothing.
-- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-29_0024` (`705af96`), in commit `chore(autopilot): carry tree from _2026-11-29_0024 (705af96)`.
+- The prompt's `## Next task` was **empty**. The plan's own Next task says no work is left that an agent can pick up, so this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked: the anchored `^- \[x\]` count is 20.
+- The branch was cut from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling, `_2026-11-29_0034` (`a9be398`), in commit `chore(autopilot): carry tree from _2026-11-29_0034 (a9be398)`.
 - I added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a human has to choose the next piece of work.
 - I made no `src/` changes and added no new `docs/autopilot/` file.
 
 ## Why
 - Without the carry, this branch would be identical to `main`. Its PR would propose a tree without the 59 test files and the audit docs.
-- A whole-tree `git checkout 705af96 -- .` was safe:
-  - `git merge-base HEAD 705af96` returned HEAD, so the carry only adds to this branch.
-  - `git diff --diff-filter=D` from each of the last three tips (`b2a171f`, `5f06898`, `87189a1`) to `705af96` printed nothing, so the source has dropped no file.
-  - `705af96` differs from the previous tip `b2a171f` only in `AUTOPILOT.md` and `SUMMARY.md` (the diff excluding those two files was empty).
+- A whole-tree `git checkout a9be398 -- .` was safe:
+  - `git merge-base HEAD a9be398` returned HEAD (`735de75`), so the carry only adds to this branch. Nothing on `main` (including the PromptPay/PIN env refactor and the photo-booth "Now Shooting" change) is reverted.
+  - `git diff --diff-filter=D` from each of three earlier tips (`705af96`, `b2a171f`, `87189a1`) to `a9be398` printed nothing, so the source has dropped no file.
+  - `git diff --stat 705af96 a9be398` lists only `AUTOPILOT.md` and `SUMMARY.md`.
 - I added nothing under `docs/autopilot/`, so `HEAD:docs` stays at `ab2c756`. The next round compares against that value.
 
 ## Verification
-- `git diff --stat --cached 705af96` printed nothing before the commit, so the staged tree was byte-identical to the tip.
-  - `HEAD:` = `6ec119d` (= `705af96:`)
+- `git diff --cached --stat a9be398` printed nothing before the commit, so the staged tree was byte-identical to the tip.
+  - `HEAD:` = `5addaa8` (= `a9be398:`)
   - `HEAD:src` = `64301b9`
   - `HEAD:docs` = `ab2c756`
   - `main:src` = `5b6b233` (positive control: the hash discriminates)
@@ -46,4 +46,4 @@
   - HQ presence rows can't be told apart
 - Matching hashes prove the carried source is *unchanged*. They do not prove it is *correct*.
 
-Post-docs Verify re-run (after docs commit `e3a4c8e`, both unpiped, separate calls): `npm test` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: pending.
