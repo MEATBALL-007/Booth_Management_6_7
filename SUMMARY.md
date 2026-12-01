@@ -32,4 +32,4 @@
 - Open gaps, pinned by tests but not fixed: no export · Happy-Hour, cash-close and passport not built · two-device write race (`idempotency E1`) · PWA `icons: []` (not installable) · `rounded-xl` rounder than `rounded-2xl` · HQ presence rows indistinguishable.
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run: pending.
+Post-docs Verify re-run (after docs commit `3f1b828`, both unpiped, separate calls): `npm test` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
