@@ -38,4 +38,4 @@
 - The git-spawning tests have a known 5s-timeout flake (P1, `roundedScale`, `pwa` I2). It didn't happen this round, but a red CI run should be checked for a timeout before anyone treats it as a regression.
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run: pending.
+Post-docs Verify re-run (after docs commit `969291d`, both unpiped, separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
