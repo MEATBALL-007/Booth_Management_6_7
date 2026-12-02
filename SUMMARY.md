@@ -22,7 +22,7 @@
   - `tsc -b` passed and 116 modules were built.
   - Output: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · PWA v1.3.0 generateSW **5 entries** · `workbox-9c191d2f.js`.
 - All three content hashes match the previous round, so the production bytes are unchanged.
-- Post-docs re-run: pending, see the last line of this file.
+- Post-docs re-run: see the last line of this file.
 
 ## What I did NOT do
 - I started no new work. The plan says a human has to choose it, and prompt rules 1 and 5 forbid inventing a substitute task.
@@ -40,4 +40,4 @@
 - The tests that spawn git sometimes time out at 5s (P1, `roundedScale`, `pwa` I2). That didn't happen this round, but if CI goes red, check for a timeout before treating it as a regression.
 - Matching hashes prove the carried source is *unchanged*. They don't prove it is *correct*.
 
-Post-docs Verify re-run: pending.
+Post-docs Verify re-run (after docs commit `e4818c7`, both unpiped, separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed** `TEST_OK` · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
