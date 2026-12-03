@@ -583,6 +583,17 @@ npm test && npm run build
 ➡️ **กฎข้อ 5 ของพรอมต์ใช้ตรงนี้พอดี: งานที่สั่งมา "เสร็จไปแล้ว" ให้บันทึกแล้วหยุด
 ห้ามหางานแทน และห้ามเขียนทับของเดิมให้ดู "มีความคืบหน้า"**
 
+✅ **รอบ `_2026-12-04_0004` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยสิบแปดติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
+`## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
+ยกทั้ง tree จาก `_2026-12-03_0034` (`4f361eb`) (commit `chore(autopilot): carry tree from _2026-12-03_0034 (4f361eb)`)
+เช็ค: `merge-base HEAD 4f361eb` = HEAD ✅ · `--diff-filter=D` จาก HEAD ไป `4f361eb` **ว่าง** ✅ · จาก `7bc8cfd`/`57cf89b`/`74f9a6f` ไป `4f361eb` **ว่าง** ✅ ·
+`4f361eb` ต่างจาก `7bc8cfd` แค่ `AUTOPILOT.md` + `SUMMARY.md` ✅ · `diff --stat --cached 4f361eb` ก่อน commit **ว่าง** ✅ ·
+`HEAD:` = **`5458e0d`** = `4f361eb:` ✅ · `HEAD:src` = **`64301b9`** ✅ (control: `main:src` = `5b6b233`) · `HEAD:docs` = **`ab2c756`** ✅
+ติ๊ก (anchored) **20** · ช่องว่าง **0** · ยกแล้ว **ไม่ revert** feature "กำลังถ่าย / Now Shooting" ของ `main` (ยังอยู่ใน `i18n/labels.ts` + `DisplayScreen.test.tsx`)
+ผลรันจริง (ไม่ pipe, test กับ build แยกคำสั่ง): `npm test -- --reporter=dot` → **59 ไฟล์ · 453 เทสต์ ผ่าน** `TEST_OK` **ตั้งแต่ครั้งแรก ไม่มี timeout ไม่มี teardown error** · `npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries · `BUILD_OK`
+✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
+🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** (อ่านซ้ำรอบนี้) — งานของคน ไม่ใช่ agent
+
 ✅ **รอบ `_2026-12-03_0034` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยสิบเจ็ดติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
 `## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
 ยกทั้ง tree จาก `_2026-12-03_0024` (`7bc8cfd`) (commit `chore(autopilot): carry tree from _2026-12-03_0024 (7bc8cfd)`)
