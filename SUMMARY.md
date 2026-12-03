@@ -41,4 +41,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run: PENDING — not yet run when this line was committed.
+Post-docs Verify re-run (after docs commit `b9166f8`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK` on the first run. stderr had only the usual `App.test.tsx` Firestore noise ("Falling back to memory cache" plus two gRPC `INVALID_ARGUMENT` stream errors), with no failure or teardown error. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
