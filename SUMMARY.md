@@ -46,4 +46,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run: pending (filled in after the docs commit).
+Post-docs Verify re-run (after docs commit `ea5be22`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK` on the first run · `npm run build` → `BUILD_OK`, all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
