@@ -1,22 +1,22 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-05_0004`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-05_0014`
 
 ## What I did
 - The prompt's `## Next task` was **empty**, and the plan's own Next task says no work is left that an agent can pick up unattended. So this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked (anchored `^- \[x\]` count = 20, unticked = 0).
-- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-04_0034` (`8fcb761`). Commit: `chore(autopilot): carry tree from _2026-12-04_0034 (8fcb761)`.
+- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-05_0004` (`26356c6`). Commit: `chore(autopilot): carry tree from _2026-12-05_0004 (26356c6)`.
 - Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a person has to choose the next piece of work.
 - No `src/` changes and no new `docs/autopilot/` file.
 
 ## Why
 - Without the carry, this branch is identical to `main`, and its PR would propose a tree missing all 59 test files and the audit docs.
-- Copying the whole tree with `git checkout 8fcb761 -- .` was safe because:
-  - `git merge-base HEAD 8fcb761` returned HEAD (`735de75`); `main` has not moved since 2026-08-17, so the carry only adds on top of it.
-  - `git diff --diff-filter=D --name-only HEAD 8fcb761` printed nothing, so no file is dropped.
-  - `8fcb761` differs from `390b5c0` (`_2026-12-04_0024`) only in `AUTOPILOT.md` and `SUMMARY.md`, and `src` hashes match (`64301b9`), so the code is a tree earlier rounds already verified.
+- Copying the whole tree with `git checkout 26356c6 -- .` was safe because:
+  - `git merge-base HEAD 26356c6` returned HEAD (`735de75`), so the carry only adds on top of `main`.
+  - `git diff --diff-filter=D --name-only HEAD 26356c6` printed nothing, so no file is dropped.
+  - `26356c6` differs from `8fcb761` (`_2026-12-04_0034`) only in `AUTOPILOT.md` and `SUMMARY.md`, and both have `src` = `64301b9`, so the code is a tree earlier rounds already verified.
 
 ## Verification
-- Before the carry commit, `git diff --stat --cached 8fcb761` printed nothing.
+- Before the carry commit, `git diff --stat --cached 26356c6` printed nothing.
 - After the carry commit:
-  - `HEAD:` = `0f3a759` = `8fcb761:`, so the whole tree is byte-identical to the source.
+  - `HEAD:` = `3577cf9` = `26356c6:`, so the whole tree is byte-identical to the source.
   - `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, both matching the recorded values. Control: `main:src` = `5b6b233`.
 - First test run (unpiped, `npm test -- --reporter=dot`): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line.
 - `npm run build` (unpiped, separate call): `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with **5 entries**, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match the previous round, so the production bytes are unchanged.
@@ -41,4 +41,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run (after docs commit `a16c3dc`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK` on the first run. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line, with no failure or teardown error. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: pending (written after the docs commit).
