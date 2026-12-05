@@ -1,22 +1,22 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-06_0000`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-06_0010`
 
 ## What I did
 - The prompt's `## Next task` was **empty**, and the plan's own Next task says no work is left that an agent can pick up unattended. So this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked (anchored `^- \[x\]` count = 20, unticked = 0).
-- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-05_0035` (`1210974`). Commit: `chore(autopilot): carry tree from _2026-12-05_0035 (1210974)`.
+- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-06_0000` (`f1f3dd4`). Commit: `chore(autopilot): carry tree from _2026-12-06_0000 (f1f3dd4)`.
 - Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a person has to choose the next piece of work.
 - No `src/` changes and no new `docs/autopilot/` file.
 
 ## Why
 - Without the carry, this branch is identical to `main`, and its PR would propose a tree missing all 59 test files and the audit docs.
-- Copying the whole tree with `git checkout 1210974 -- .` was safe because:
-  - `git merge-base HEAD 1210974` returned HEAD (`735de75`), so the tip is a strict descendant of current `main` and keeps main's PromptPay-env and "Now Shooting" commits. `main` has not moved since.
-  - `git diff --diff-filter=D --name-only` from HEAD, from `d2f1ac1` (`_2026-12-05_0024`) and from `8fcb761` (`_2026-12-04_0034`) to `1210974` all printed nothing, so the source drops no file that any of those trees had.
-  - `1210974:src` = `d2f1ac1:src` = `8fcb761:src` = `64301b9`, and `1210974:docs` = `ab2c756`, so the code is a tree earlier rounds already verified.
+- Copying the whole tree with `git checkout f1f3dd4 -- .` was safe because:
+  - `git merge-base HEAD f1f3dd4` returned HEAD (`735de75`), so the tip is a strict descendant of current `main` and keeps main's PromptPay-env and "Now Shooting" commits. `main` has not moved since.
+  - `git diff --diff-filter=D --name-only` from HEAD, from `1210974` (`_2026-12-05_0035`) and from `d2f1ac1` (`_2026-12-05_0024`) to `f1f3dd4` all printed nothing, so the source drops no file that any of those trees had.
+  - `f1f3dd4:src` = `1210974:src` = `64301b9`, `f1f3dd4:docs` = `ab2c756`, and `git diff --stat 1210974 f1f3dd4` lists only `AUTOPILOT.md` and `SUMMARY.md`. The code is a tree earlier rounds already verified.
 
 ## Verification
-- Before the carry commit, `git diff --stat --cached 1210974` printed nothing.
+- Before the carry commit, `git diff --stat --cached f1f3dd4` printed nothing.
 - After the carry commit:
-  - `HEAD:` = `774c401` = `1210974:`, so the whole tree is byte-identical to the source.
+  - `HEAD:` = `710ac6d` = `f1f3dd4:`, so the whole tree is byte-identical to the source.
   - `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, both matching the recorded values. Control: `main:src` = `5b6b233`.
 - First test run (unpiped, `npm test -- --reporter=dot`): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line. No timeouts.
 - `npm run build` (unpiped, separate call): `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with **5 entries**, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match the previous round, so the production bytes are unchanged.
@@ -41,4 +41,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run (after docs commit `1a0f6a4`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK` on the first run. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line, with no failure or teardown error. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: **pending** — not yet run at the time of the docs commit.
