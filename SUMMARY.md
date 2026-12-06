@@ -1,22 +1,22 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-07_0020`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-07_0030`
 
 ## What I did
 - The prompt's `## Next task` was **empty**, and the plan's own Next task says no work is left that an agent can pick up unattended. So this round was carry → verify → record → stop. All **20/20** acceptance criteria are ticked (anchored count `^- [x]` = 20; unticked = 0).
-- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-07_0010` (`7ecbe6f`). Commit: `chore(autopilot): carry tree from _2026-12-07_0010 (7ecbe6f)`.
+- The runner cut this branch from bare `main` (`735de75`), so I **carried the whole tree** from the newest sibling branch, `_2026-12-07_0020` (`bc59925`). Commit: `chore(autopilot): carry tree from _2026-12-07_0020 (bc59925)`.
 - Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: a person has to choose the next piece of work.
 - No `src/` changes and no new `docs/autopilot/` file.
 
 ## Why
 - Without the carry, this branch is identical to `main`, and its PR would propose a tree missing all 59 test files and the audit docs.
-- Copying the whole tree with `git checkout 7ecbe6f -- .` was safe because:
-  - `git merge-base HEAD 7ecbe6f` returned HEAD (`735de75`), so the source is a strict descendant of current `main`. `main` has not moved since the last round (tip still `735de75`, dated 2026-08-17).
-  - `git diff --diff-filter=D --name-status` from `53ab70d` (`_2026-12-07_0000`) and `becb0d0` (`_2026-12-06_0030`) to `7ecbe6f` both printed nothing, so the source drops no file those trees had.
-  - `7ecbe6f:src` = `53ab70d:src` = `becb0d0:src` = `64301b9`; `7ecbe6f:docs` = `ab2c756`; `git diff --stat 53ab70d 7ecbe6f` lists only `AUTOPILOT.md` and `SUMMARY.md`.
+- Copying the whole tree with `git checkout bc59925 -- .` was safe because:
+  - `git merge-base HEAD bc59925` returned HEAD (`735de75`), so the source is a strict descendant of current `main`. `main` has not moved (tip still `735de75`).
+  - `git diff --diff-filter=D --name-status` from HEAD, `7ecbe6f` (`_0010`) and `53ab70d` (`_0000`) to `bc59925` all printed nothing, so the source drops no file those trees had.
+  - `bc59925:src` = `7ecbe6f:src` = `53ab70d:src` = `becb0d0:src` = `64301b9`; `bc59925:docs` = `ab2c756`; `git diff --stat 7ecbe6f bc59925` lists only `AUTOPILOT.md` and `SUMMARY.md`.
 
 ## Verification
-- Before the carry commit, `git diff --stat --cached 7ecbe6f` printed nothing.
+- Before the carry commit, `git diff --stat --cached bc59925` printed nothing.
 - After the carry commit:
-  - `HEAD:` = `d190430` = `7ecbe6f:`, so the whole tree is byte-identical to the source.
+  - `HEAD:` = `dd7463d` = `bc59925:`, so the whole tree is byte-identical to the source.
   - `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, both matching the recorded values. Control: `main:src` = `5b6b233`.
 - `npm test -- --reporter=dot` (unpiped): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line. No timeouts, no errors.
 - `npm run build` (unpiped, separate call): `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with **5 entries**, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match the previous round, so the production bytes are unchanged.
@@ -41,4 +41,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run (after docs commit `a62da53`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK`. stderr had only the usual "Falling back to memory cache" line. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+Post-docs Verify re-run: pending (filled in after the docs commit).
