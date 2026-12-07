@@ -41,4 +41,4 @@
   - **If CI is red, check for these two before calling it a regression.**
 - Matching hashes prove the carried source is *unchanged*, not that it is *correct*.
 
-Post-docs Verify re-run: **pending** — not run yet.
+Post-docs Verify re-run (after docs commit `3835e45`, unpiped, test and build as separate calls): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK`. stderr had only the usual "Falling back to memory cache" line. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
