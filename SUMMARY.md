@@ -1,26 +1,26 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-12_0013`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-12_0023`
 
 ## What I did
 - The prompt's `## Next task` was **empty**. The plan on the newest branch says that means: carry → verify → record → stop. No task was started.
-- **Carried the whole tree** from the newest sibling branch, `_2026-12-12_0003` (`e41042c`). Commit: `chore(autopilot): carry tree from _2026-12-12_0003 (e41042c)`. Without this carry the branch would be bare `main`, and its PR would propose deleting all the audit tests and docs.
+- **Carried the whole tree** from the newest sibling branch, `_2026-12-12_0013` (`dd28936`). Commit: `chore(autopilot): carry tree from _2026-12-12_0013 (dd28936)`. Without this carry the branch would be bare `main`, and its PR would propose deleting all the audit tests and docs.
 - Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. The Next task itself is unchanged: no work is left that an agent can do unattended, so a person has to choose what comes next.
 - No changes to `src/`, and no new file in `docs/autopilot/`.
 
 ## Why
-- Copying the whole tree with `git checkout e41042c -- .` was safe:
-  - `git merge-base HEAD e41042c` returned HEAD (`735de75`), so the source is a strict descendant of this branch.
-  - `git diff --diff-filter=D --name-only` from HEAD, `5813cf4` (`_2026-12-10_0030`) and `20b0faf` (`_2026-12-10_0020`) to `e41042c` printed nothing, so the source is missing no file those tips had.
-  - `git diff --stat 5813cf4 e41042c` touched only `AUTOPILOT.md` and `SUMMARY.md`, so the previous round's carry added nothing to the code.
+- Copying the whole tree with `git checkout dd28936 -- .` was safe:
+  - `git merge-base HEAD dd28936` returned HEAD (`735de75`), so the source is a strict descendant of this branch. `main` has not moved (tip is still the 2026-08-17 commit).
+  - `git diff --diff-filter=D --name-only` from HEAD, `e41042c` (`_2026-12-12_0003`) and `5813cf4` (`_2026-12-10_0030`) to `dd28936` printed nothing, so the source is missing no file those tips had.
+  - `git diff --stat e41042c dd28936` touched only `AUTOPILOT.md` and `SUMMARY.md`, so the previous round's carry added nothing to the code.
 
 ## Verification
 - After the carry:
-  - `git diff --stat --cached e41042c` (before committing) printed nothing.
-  - `HEAD:` = `68e0064` = `e41042c:`, so the whole tree is byte-identical to the source.
+  - `git diff --stat --cached dd28936` (before committing) printed nothing.
+  - `HEAD:` = `d540b5d` = `dd28936:`, so the whole tree is byte-identical to the source.
   - `HEAD:src` = `64301b9` (same as every recent tip). `HEAD:docs` = `ab2c756`. Control: `main:src` = `5b6b233`.
   - Ticked criteria (anchored count) = 20. Unticked = 0.
 - `npm test -- --reporter=dot` (unpiped): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line. No timeouts.
 - `npm run build` (unpiped, run separately): `tsc -b` passed, 116 modules, PWA generateSW with 5 entries, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match the previous rounds, so the production bytes are unchanged.
-- Post-docs Verify re-run (after docs commit `90a8a27`, unpiped, test and build run separately): `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK`. `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+- Post-docs Verify re-run: pending (this line is filled in after the docs commit).
 
 ## What I did NOT do
 - Did not start any task (rule 1, and the plan says to stop).
