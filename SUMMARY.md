@@ -1,28 +1,26 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-14_0013`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-14_0023`
 
 ## What I did
-- The prompt's `## Next task` was **empty**. The plan on the newest branch says what to do then: carry, verify, record, stop. I started no task.
-- **Copied the whole tree** from the newest sibling branch, `_2026-12-14_0003` (`60862e2`), in commit `chore(autopilot): carry tree from _2026-12-14_0003 (60862e2)`. Without it this branch would be bare `main`, and its PR would propose deleting every audit test and doc.
-- Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. I left the Next task itself alone, because no work is left that an agent can do unattended. A person has to choose what comes next.
+- The prompt's `## Next task` was **empty**. The plan on the newest branch says what to do in that case: carry, verify, record, stop. I started no task.
+- **Copied the whole tree** from the newest sibling branch, `_2026-12-14_0013` (`fd2305e`), in commit `chore(autopilot): carry tree from _2026-12-14_0013 (fd2305e)`. Without it this branch would be bare `main`, and its PR would propose deleting every audit test and doc.
+- Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. I left the Next task instruction itself unchanged, because nothing is left that an agent can do unattended. A person has to choose what comes next.
 - I changed nothing in `src/` and added no file to `docs/autopilot/`.
 
 ## Why
-- Copying the whole tree with `git checkout 60862e2 -- .` was safe:
-  - `git merge-base HEAD 60862e2` returned HEAD (`735de75`), so the source is a strict descendant of this branch.
-  - `git diff --diff-filter=D` printed nothing from HEAD to `60862e2`. It also printed nothing from each of the earlier tips `81a236e`, `0599b6a` and `90205ec` to `60862e2`. So no sibling has a file the source lacks.
-  - `81a236e` (`_2026-12-13_0033`) and `60862e2` differ only in `AUTOPILOT.md` and `SUMMARY.md`. The source added nothing but docs to a tree that was already verified.
+- Copying the whole tree with `git checkout fd2305e -- .` was safe:
+  - `git merge-base HEAD fd2305e` returned HEAD (`735de75`), so the source is a strict descendant of this branch.
+  - `git diff --diff-filter=D` printed nothing from HEAD to `fd2305e`. It also printed nothing from the earlier tips `60862e2` and `81a236e` to `fd2305e`. So the source is missing no file that those branches have.
+  - `60862e2` (`_2026-12-14_0003`) and `fd2305e` differ only in `AUTOPILOT.md` and `SUMMARY.md`. The source added nothing but docs to a tree that was already verified.
 
 ## Verification
 - After the carry:
-  - Before committing, `git diff --stat --cached 60862e2` printed nothing.
-  - `HEAD:` = `c9fac27` = `60862e2:`, so the whole tree is byte-identical to the source.
+  - Before committing, `git diff --stat --cached fd2305e` printed nothing.
+  - `HEAD:` = `152796a` = `fd2305e:`, so the whole tree is byte-identical to the source.
   - `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, the same as recent rounds. `main:src` = `5b6b233`, a different value, which shows the check can tell trees apart.
   - Criteria in `AUTOPILOT.md`: anchored `^- \[x\]` = 20 and `^- \[ \]` = 0.
 - `npm test -- --reporter=dot` (unpiped): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line. No timeouts.
 - `npm run build` (unpiped, run separately): `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with 5 entries, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match earlier rounds, so the production bytes are unchanged.
-- Post-docs Verify re-run (after docs commit `bc07c45`; unpiped, with test and build run separately):
-  - `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK`. stderr had only the usual memory-cache line.
-  - `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
+- Post-docs Verify re-run: *pending — filled in after the docs commit.*
 
 ## What I did NOT do
 - Did not start any task (rule 1; the plan also says to stop).
