@@ -20,7 +20,9 @@
   - Criteria in `AUTOPILOT.md`: anchored `^- \[x\]` = 20 and `^- \[ \]` = 0.
 - `npm test -- --reporter=dot` (unpiped): **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`. stderr had only the usual `App.test.tsx` "Falling back to memory cache" line. No timeouts.
 - `npm run build` (unpiped, run separately): `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with 5 entries, `BUILD_OK`. Output files: `index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`. All three content hashes match earlier rounds, so the production bytes are unchanged.
-- Post-docs Verify re-run: pending (filled in after the docs commit).
+- Post-docs Verify re-run (after docs commit `db92afa`; unpiped, with test and build run separately):
+  - `npm test -- --reporter=dot` → **59 files · 453 tests passed, 0 errors**, `TEST_OK`. stderr had only the usual memory-cache line.
+  - `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
 
 ## What I did NOT do
 - Did not start any task (rule 1; the plan also says to stop).
