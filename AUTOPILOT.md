@@ -593,7 +593,7 @@ npm test && npm run build
 ผลรันก่อนเขียนบันทึก (ไม่ pipe ทั้งคู่ แยกสองคำสั่ง): `npm test -- --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` · ไม่มี timeout ·
 `npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries · `BUILD_OK`
 ✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
-📌 stderr ของ `App.test.tsx` รอบนี้มีบรรทัด **ใหม่** นอกจาก memory-cache: `GrpcConnection RPC 'Listen' stream … INVALID_ARGUMENT: Invalid resource field value`
+📌 stderr ของ `App.test.tsx` รอบนี้มีบรรทัด **ใหม่** (เห็น **1 ใน 2 รัน** — รันหลังบันทึกไม่มี = เป็นพักๆ) นอกจาก memory-cache: `GrpcConnection RPC 'Listen' stream … INVALID_ARGUMENT: Invalid resource field value`
 = เทสต์นั้นต่อ Firestore จริงได้ถึงเซิร์ฟเวอร์ (ไม่มี project id จาก env) ไม่ทำให้แดง แต่ถ้าวันหนึ่ง `npm test` FAIL ทั้งที่ 453 เขียว ให้ดูตรงนี้ก่อน
 🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** (อ่านซ้ำรอบนี้) — งานของคน ไม่ใช่ agent
 
