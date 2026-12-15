@@ -31,7 +31,10 @@
 
 ## Risk
 - 🚨 **`firestore.rules:18` still reads `allow read, write: if request.time < timestamp.date(2026, 9, 30);`.** That date has passed, so a deployed copy **denies every read and write**. A person needs to fix this before the system goes live again.
-- **New stderr line, seen on 1 of 2 runs.** On the first run only, besides the usual memory-cache line, `App.test.tsx` printed `GrpcConnection RPC 'Listen' stream … Code: 3 INVALID_ARGUMENT: Invalid resource field value`. That test's unmocked Firestore is now reaching a real server, and failing because no project id is configured, instead of staying offline. It didn't fail the run. It is the same real-Firestore path behind the known `EnvironmentTeardownError` flake, though, so if `npm test` exits non-zero with all 453 tests green, look here first.
+- **Intermittent stderr line, seen on 1 of 2 runs.** On the first run only, besides the usual memory-cache line, `App.test.tsx` printed `GrpcConnection RPC 'Listen' stream … Code: 3 INVALID_ARGUMENT: Invalid resource field value`.
+  - This isn't new. The same line was logged in round `_2026-12-03` and caused the `EnvironmentTeardownError` flake then. The previous round's run just didn't print it.
+  - The cause: that test's unmocked Firestore talks to a real server. This time it didn't fail the run (36s, a fast run).
+  - If `npm test` exits non-zero with all 453 tests green, look here first. The real fix is to mock Firestore in `App.test.tsx`, and a person has to choose that task.
 - `main`'s `AUTOPILOT.md` is still the August version. Until one of these `auto/*` branches is merged, every round starts from bare `main` and has to carry again, and each new commit on `main` makes it likelier that a carry quietly reverts something.
 - These gaps are pinned by tests and still unfixed:
   - There's no export.
