@@ -583,6 +583,20 @@ npm test && npm run build
 ➡️ **กฎข้อ 5 ของพรอมต์ใช้ตรงนี้พอดี: งานที่สั่งมา "เสร็จไปแล้ว" ให้บันทึกแล้วหยุด
 ห้ามหางานแทน และห้ามเขียนทับของเดิมให้ดู "มีความคืบหน้า"**
 
+✅ **รอบ `_2026-12-16_0033` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยหกสิบห้าติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
+`## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
+ยกทั้ง tree จาก `_2026-12-16_0023` (`f7a526e`) (commit `chore(autopilot): carry tree from _2026-12-16_0023 (f7a526e)`)
+เช็ค: `merge-base HEAD f7a526e` = HEAD (`735de75`) ✅ · `--diff-filter=D` เทียบ HEAD **ว่าง** ✅ ·
+ไฟล์ที่ `main` แก้ล่าสุด (`labels.ts` · `domain/appConfig.ts` · `.env.example` · `DisplayScreen.test.tsx` · `src/dashboard` · `promptpay.test.ts` · `test/setup.ts` · `CONTINUE_HERE.md`) **ไม่ต่างจาก `main`** ✅ ·
+`DisplayScreen.tsx` ต่างจาก `main` เฉพาะงาน audit (`<En>` + เอา glow ออกจากการ์ด) — `nowServingLabel` ยังอยู่ ✅ ·
+`HEAD:` = **`8a46fb6`** = `f7a526e:` ✅ · `HEAD:src` = **`64301b9`** ✅ (`main:src` = `5b6b233` คือ control) · `HEAD:docs` = **`ab2c756`** ✅
+ติ๊กแบบ anchored (`^- \[x\]`) **20** · ช่องว่าง (`^- \[ \]`) **0**
+ผลรันก่อนเขียนบันทึก (ไม่ pipe ทั้งคู่ แยกสองคำสั่ง): `npm test -- --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` · ไม่มี timeout ·
+`npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries · `BUILD_OK`
+✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
+📌 stderr ของ `App.test.tsx` รอบนี้มีแค่บรรทัด memory-cache (ไม่มีบรรทัด gRPC `INVALID_ARGUMENT`) — สอดคล้องกับที่ `_0023` บันทึกว่าเป็นพักๆ
+🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** (อ่านซ้ำรอบนี้) — งานของคน ไม่ใช่ agent
+
 ✅ **รอบ `_2026-12-16_0023` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยหกสิบสี่ติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
 `## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
 ยกทั้ง tree จาก `_2026-12-16_0013` (`837fa4a`) (commit `chore(autopilot): carry tree from _2026-12-16_0013 (837fa4a)`)
