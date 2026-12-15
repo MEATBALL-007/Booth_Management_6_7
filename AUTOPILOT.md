@@ -583,6 +583,20 @@ npm test && npm run build
 ➡️ **กฎข้อ 5 ของพรอมต์ใช้ตรงนี้พอดี: งานที่สั่งมา "เสร็จไปแล้ว" ให้บันทึกแล้วหยุด
 ห้ามหางานแทน และห้ามเขียนทับของเดิมให้ดู "มีความคืบหน้า"**
 
+✅ **รอบ `_2026-12-16_0023` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยหกสิบสี่ติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
+`## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
+ยกทั้ง tree จาก `_2026-12-16_0013` (`837fa4a`) (commit `chore(autopilot): carry tree from _2026-12-16_0013 (837fa4a)`)
+เช็ค: `merge-base HEAD 837fa4a` = HEAD (`735de75`) ✅ · `--diff-filter=DR` เทียบ HEAD **ว่าง** ✅ ·
+ไฟล์ที่ `main` แก้ล่าสุด (`labels.ts` · `domain/appConfig.ts` · `.env.example` · `DisplayScreen.test.tsx` · `src/dashboard` · `CONTINUE_HERE.md`) **ไม่ต่างจาก `main`** ✅ ·
+`HEAD:` = **`8d57eb4`** = `837fa4a:` ✅ · `HEAD:src` = **`64301b9`** ✅ · `HEAD:docs` = **`ab2c756`** ✅
+ติ๊กแบบ anchored (`^- \[x\]`) **20** · ช่องว่าง (`^- \[ \]`) **0**
+ผลรันก่อนเขียนบันทึก (ไม่ pipe ทั้งคู่ แยกสองคำสั่ง): `npm test -- --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` · ไม่มี timeout ·
+`npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries · `BUILD_OK`
+✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
+📌 stderr ของ `App.test.tsx` รอบนี้มีบรรทัด **ใหม่** นอกจาก memory-cache: `GrpcConnection RPC 'Listen' stream … INVALID_ARGUMENT: Invalid resource field value`
+= เทสต์นั้นต่อ Firestore จริงได้ถึงเซิร์ฟเวอร์ (ไม่มี project id จาก env) ไม่ทำให้แดง แต่ถ้าวันหนึ่ง `npm test` FAIL ทั้งที่ 453 เขียว ให้ดูตรงนี้ก่อน
+🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** (อ่านซ้ำรอบนี้) — งานของคน ไม่ใช่ agent
+
 ✅ **รอบ `_2026-12-16_0013` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยหกสิบสามติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
 `## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
 ยกทั้ง tree จาก `_2026-12-16_0003` (`9d4800d`) (commit `chore(autopilot): carry tree from _2026-12-16_0003 (9d4800d)`)
