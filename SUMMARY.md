@@ -22,7 +22,9 @@
   - `npm test -- --reporter=dot` → **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`, no timeouts. stderr had only the memory-cache line from `App.test.tsx`.
   - `npm run build` → `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with 5 entries (849.13 KiB), `BUILD_OK`.
   - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` all match last round's.
-- Post-docs Verify re-run: **pending** (filled in only after it actually runs).
+- Post-docs Verify re-run, after docs commit `3db029a` (unpiped, test and build as separate commands):
+  - `npm test -- --reporter=dot` → **59 files · 453 tests passed**, `TEST_OK`. stderr again had only the memory-cache line.
+  - `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
 
 ## What I did NOT do
 - Didn't start a task. Rule 1 forbids it, and the plan says stop.
