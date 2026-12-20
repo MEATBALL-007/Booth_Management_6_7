@@ -22,7 +22,9 @@
   - `npm test -- --reporter=dot` → **Test Files 59 passed (59) · Tests 453 passed (453)**, `TEST_OK`, no timeouts.
   - `npm run build` → `tsc -b` passed, 116 modules, PWA v1.3.0 generateSW with 5 entries (849.13 KiB), `BUILD_OK`.
   - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` all match last round's.
-- Post-docs Verify re-run: **pending** (filled in after the docs commit).
+- Post-docs Verify re-run, after docs commit `e717e7c` (unpiped, test and build as separate commands):
+  - `npm test -- --reporter=dot` → **59 files · 453 tests passed**, `TEST_OK`. stderr had only the memory-cache line: the gRPC `INVALID_ARGUMENT` lines from the first run **did not come back**, so they are intermittent.
+  - `npm run build` → `BUILD_OK`, and all three hashes match again (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`).
 
 ## What I did NOT do
 - Didn't start a task. Rule 1 forbids it, and the plan says stop.
@@ -31,7 +33,7 @@
 
 ## Risk
 - 🚨 **`firestore.rules:18` still reads `allow read, write: if request.time < timestamp.date(2026, 9, 30);`** (I read it again this round). That date has passed, so a deployed copy **denies every read and write**. A person needs to fix this before the system goes live again.
-- **New this round:** besides the usual memory-cache line, `App.test.tsx` stderr showed gRPC `Listen` and `Write` streams failing with `INVALID_ARGUMENT: Invalid resource field value in the request`. So the test actually opened a network connection to Firestore and sent requests that the server rejected. The tests stayed green. It confirms the known problem that `App.test.tsx` uses an unmocked Firestore. My guess is that the cause is the Firebase config moving into env (`17e8c2e` on `main`), but I didn't verify that. That test has also intermittently raised an `EnvironmentTeardownError`. If `npm test` exits non-zero with all 453 tests green, look there first.
+- **New this round:** besides the usual memory-cache line, `App.test.tsx` stderr showed gRPC `Listen` and `Write` streams failing with `INVALID_ARGUMENT: Invalid resource field value in the request` (first run only; the post-docs re-run didn't show them). So the test actually opened a network connection to Firestore and sent requests that the server rejected. The tests stayed green. It confirms the known problem that `App.test.tsx` uses an unmocked Firestore. My guess is that the cause is the Firebase config moving into env (`17e8c2e` on `main`), but I didn't verify that. That test has also intermittently raised an `EnvironmentTeardownError`. If `npm test` exits non-zero with all 453 tests green, look there first.
 - `main`'s `AUTOPILOT.md` is still the August version. Until one of these `auto/*` branches is merged, every round starts from bare `main` and has to carry again.
 - Gaps pinned by tests and still unfixed:
   - no export
