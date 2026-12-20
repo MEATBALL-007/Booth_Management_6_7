@@ -593,8 +593,8 @@ npm test && npm run build
 ผลรันก่อนเขียนบันทึก (ไม่ pipe ทั้งคู่ แยกสองคำสั่ง): `npm test -- --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` · ไม่มี timeout ·
 `npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries · `BUILD_OK`
 ✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
-📌 **stderr ของ `App.test.tsx` รอบนี้มีของใหม่**: นอกจากบรรทัด memory-cache แล้ว มี gRPC `Listen`/`Write` stream
-`INVALID_ARGUMENT: Invalid resource field value` ด้วย = เทสต์นี้ **ต่อ Firestore จริงผ่านเน็ต** (ยังเขียว) — ไม่ได้แก้
+📌 stderr ของ `App.test.tsx` รันแรกมี gRPC `Listen`/`Write` `INVALID_ARGUMENT` ด้วย — **ไม่ใช่ของใหม่**
+(เคยขึ้น 12-03 และ 12-16 แล้วหายไปเอง) รันซ้ำหลังเขียนบันทึก **ไม่ขึ้น** = noise ที่เกิดเป็นพักๆ ไม่ใช่การถดถอย · ไม่ได้แก้
 🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** (อ่านซ้ำรอบนี้) — งานของคน ไม่ใช่ agent
 
 ✅ **รอบ `_2026-12-21_0003` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยแปดสิบสองติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)

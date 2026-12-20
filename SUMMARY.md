@@ -29,11 +29,11 @@
 ## What I did NOT do
 - Didn't start a task. Rule 1 forbids it, and the plan says stop.
 - Didn't touch `firestore.rules` (out of scope).
-- Didn't investigate the new `App.test.tsx` stderr lines (see Risk). Fixing it would mean editing a test's mocks, which is a task nobody assigned.
+- Didn't investigate the intermittent `App.test.tsx` gRPC stderr lines (see Risk). Fixing it would mean editing a test's mocks, which is a task nobody assigned.
 
 ## Risk
 - 🚨 **`firestore.rules:18` still reads `allow read, write: if request.time < timestamp.date(2026, 9, 30);`** (I read it again this round). That date has passed, so a deployed copy **denies every read and write**. A person needs to fix this before the system goes live again.
-- **New this round:** besides the usual memory-cache line, `App.test.tsx` stderr showed gRPC `Listen` and `Write` streams failing with `INVALID_ARGUMENT: Invalid resource field value in the request` (first run only; the post-docs re-run didn't show them). So the test actually opened a network connection to Firestore and sent requests that the server rejected. The tests stayed green. It confirms the known problem that `App.test.tsx` uses an unmocked Firestore. My guess is that the cause is the Firebase config moving into env (`17e8c2e` on `main`), but I didn't verify that. That test has also intermittently raised an `EnvironmentTeardownError`. If `npm test` exits non-zero with all 453 tests green, look there first.
+- On the first run (not the re-run), `App.test.tsx` stderr also showed gRPC `Listen` and `Write` streams failing with `INVALID_ARGUMENT: Invalid resource field value in the request`. **This isn't new.** The same line was logged on 2026-12-03 and 2026-12-16 and then disappeared on the next run, so it's intermittent noise and not a regression. I first wrote it up as new and corrected that before finishing. It does show that `App.test.tsx` uses an unmocked Firestore that opens real network connections. That same test has also intermittently raised an `EnvironmentTeardownError`. If `npm test` exits non-zero with all 453 tests green, read the `Errors` line and look there first.
 - `main`'s `AUTOPILOT.md` is still the August version. Until one of these `auto/*` branches is merged, every round starts from bare `main` and has to carry again.
 - Gaps pinned by tests and still unfixed:
   - no export
