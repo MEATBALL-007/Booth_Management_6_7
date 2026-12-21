@@ -583,6 +583,18 @@ npm test && npm run build
 ➡️ **กฎข้อ 5 ของพรอมต์ใช้ตรงนี้พอดี: งานที่สั่งมา "เสร็จไปแล้ว" ให้บันทึกแล้วหยุด
 ห้ามหางานแทน และห้ามเขียนทับของเดิมให้ดู "มีความคืบหน้า"**
 
+✅ **รอบ `_2026-12-22_0033` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยแปดสิบเก้าติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
+`## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
+ยกทั้ง tree จาก `_2026-12-22_0023` (`95fdd8c`) (commit `chore(autopilot): carry tree from _2026-12-22_0023 (95fdd8c)`)
+เช็ค: `merge-base HEAD 95fdd8c` = HEAD (`735de75`) ✅ · numstat เทียบ HEAD: บรรทัดที่ลบอยู่แค่ใน production fix ที่รู้จัก (`ordersRepo` · `queueActions` · `QueuePanel` · `DisplayScreen` · `ui/Button` + `queueActions.test`) ✅ ·
+ดิฟฟ์ `7b08761`→`95fdd8c` มีแค่ `AUTOPILOT.md` + `SUMMARY.md` ✅ · `main` ยังอยู่ที่ `735de75` (ไม่ขยับ) · `nowServingLabel` ยังอยู่ (2 จุดใน `DisplayScreen.tsx`) ✅
+`HEAD:` = **`901e986`** = `95fdd8c:` ✅ · `HEAD:src` = **`64301b9`** ✅ (`main:src` = `5b6b233` เป็น control) · `HEAD:docs` = **`ab2c756`** ✅
+ติ๊กแบบ anchored (`^- \[x\]`) **20**
+ผลรันก่อนเขียนบันทึก (ไม่ pipe แยกสองคำสั่ง): `npm test --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` ·
+`npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries (849.13 KiB) · `BUILD_OK`
+✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
+🚨 **`firestore.rules:18` หมดอายุ 2026-09-30 ยังอยู่** — งานของคน ไม่ใช่ agent
+
 ✅ **รอบ `_2026-12-22_0023` ทำตามคำสั่งนี้แล้ว — เป็นรอบที่สามร้อยแปดสิบแปดติดที่ทำตามคำสั่งนี้** (นับต่อจากบันทึกรอบก่อน ไม่ได้นับใหม่)
 `## Next task` ในพรอมต์มาถึง **ว่างเปล่า** และ branch ถูกตัดจาก `main` เปล่าๆ (`735de75`) ➡️ ยก → verify → บันทึก → หยุด **ไม่แตะ `src/`**
 ยกทั้ง tree จาก `_2026-12-22_0013` (`7b08761`) (commit `chore(autopilot): carry tree from _2026-12-22_0013 (7b08761)`)
