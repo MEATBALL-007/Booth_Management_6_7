@@ -20,7 +20,10 @@
   - `npm test -- --reporter=dot`: **59 files passed, 453 tests passed**, `TEST_OK`, no `Errors` line. The only stderr was the usual `Falling back to memory cache` warning from `App.test.tsx`.
   - `npm run build`: `tsc -b` passed, 116 modules, PWA generateSW with 5 entries (849.13 KiB), `BUILD_OK`. The usual >500 kB chunk warning appeared.
   - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` match last round's.
-- Verify after the docs commit: **pending**
+- Verify after the docs commit. I split the tests into two halves with `--shard=1/2` and `--shard=2/2` (`--maxWorkers=2` each), which together cover the whole suite:
+  - Tests: 30 files / 220 passed and 29 files / 233 passed, which adds up to the same **59 files, 453 tests**.
+  - Build: `BUILD_OK`, with the same three bundle hashes.
+  - The only edit since that run fills in these results here and in `AUTOPILOT.md`.
 
 ## What I did NOT do
 - I didn't pick a substitute task. Rules 1 and 5 forbid it, and the plan says stop.
