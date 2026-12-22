@@ -587,7 +587,11 @@ npm test && npm run build
 ผลรันก่อนเขียนบันทึก: `npm test -- --reporter=dot` → 59 ไฟล์ · 453 ผ่าน · `TEST_OK` ·
 `npm run build` → `tsc -b` ผ่าน · 116 modules · PWA generateSW 5 entries (849.13 KiB) · `BUILD_OK`
 ✅ **แฮชตรงทั้งสามตัว** (`index-bTUIGpdg.css` · `index-CyVIMiFT.js` · `workbox-9c191d2f.js`)
-ผลรันซ้ำหลังเขียนบันทึก: **pending**
+ผลรันซ้ำหลังเขียนบันทึก — **สองรอบ ผลไม่เหมือนกัน**:
+❌ รอบแรก (สอง shard) **แดง 5 จาก 453** ทุกตัวเป็น `Test timed out in 5000ms`: `idempotency` B6 · `reannounce` B1 ·
+`QueuePanel.test` (cancel requires a reason) · `OrderStation.test` สองตัว (topping / default drink)
+หลังรอบนั้นวัด CPU ได้ 82–98% ทั้งที่ไม่มีคำสั่งของรอบนี้รันอยู่ (ไม่รู้ว่าโปรเซสไหน — ดูรายชื่อไม่ได้) `HEAD:src` ยังเป็น `64301b9`
+✅ รอบสอง (สาม shard, timeout เดิม) 20 ไฟล์/117 + 20 ไฟล์/173 + 19 ไฟล์/163 = **59 ไฟล์ · 453 ผ่าน** · `BUILD_OK` · แฮชเดิมทั้งสามตัว
 🚨 **`firestore.rules` หมดอายุ 2026-09-30 ยังอยู่** — งานของคน ไม่ใช่ agent
 
 🚨🚨 **บทเรียนใหม่จากรอบ `_2026-09-22_0133`: พรอมต์ส่ง `## Next task` มา *ไม่ว่าง* ได้

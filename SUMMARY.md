@@ -22,7 +22,12 @@
   - `npm test -- --reporter=dot`: **59 files passed, 453 tests passed**, no `Errors` line.
   - `npm run build`: `tsc -b` passed, 116 modules, PWA generateSW with 5 entries. The usual >500 kB chunk warning appeared.
   - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` match last round's.
-- After the docs commit: **pending**
+- After the docs commit, the tests ran twice **with different results**:
+  - **First run, in two shards: 5 of 453 tests failed**, all with `Test timed out in 5000ms`. They were `idempotency` B6, `reannounce` B1, one in `QueuePanel.test.tsx` and two in `OrderStation.test.tsx`.
+  - Just after that run, the 4-core machine measured 82–98% busy with none of my commands running. `src/` was still `64301b9`, the same code that had passed minutes earlier.
+  - **Second run, in three shards with the same 5-second limit: all passed.** 117 + 173 + 163 = **453 tests in 59 files**.
+  - `npm run build`: passed, with the same three bundle hashes.
+- The only edits since the second run fill in these results here and in `AUTOPILOT.md`.
 
 ## What I did NOT do
 - **I didn't confirm the heading theory.** The runner's code is outside the repo and listing that folder was blocked. The next prompt will show it: if the 🛑 text appears under Next task, the theory was right.
@@ -32,6 +37,7 @@
 ## Risk
 - 🚨 **The database rules in this repo have expired.** `firestore.rules` allows access only before 2026-09-30. If that is the deployed version, Firestore **denies every read and write** and the app can't work at an event. A person needs to set a new date and redeploy. I can't see which version is deployed.
 - **The heading fix may change what the runner does.** The next prompt may contain the short "no task, wait for a person" text instead of a blank. It won't stop the rounds by itself.
+- **The runner's own Verify could fail on a busy machine.** If the failures are all `Test timed out in 5000ms`, re-run before suspecting the code. I think load caused mine, but I couldn't see which process was using the CPU.
 - **This loop produces almost nothing new.** By the log's own count, this is the 393rd carry-and-verify round in a row. To end it, merge one of these branches, then write a new `## Next task` or stop the runner.
 - **This PR does change production code**, all from earlier rounds: `ordersRepo.ts`, `queueActions.ts`, `QueuePanel.tsx`, `DisplayScreen.tsx`, `ui/Button.tsx` and `tailwind.config.js`. Review those before merging.
 - **A ticked box doesn't always mean the feature exists.** Some criteria were closed as recorded gaps, and tests pin these as still missing or unfixed:
