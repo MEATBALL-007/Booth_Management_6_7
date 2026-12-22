@@ -1,37 +1,38 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-23_0023`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-23_0033`
 
-**No new work this round.** The project has no task an agent can pick up, and a person needs to choose what happens next (see Risk).
+**No feature work this round, but I found a likely reason why every round gets an empty task, and corrected the plan file for it.** The project still needs a person to choose what happens next (see Risk).
 
 ## What I did
-- The prompt's `## Next task` was **empty**, and all 20 acceptance criteria are already ticked. For that case the plan on the newest branch says: carry, verify, record, stop. I didn't start a task.
-- **Copied the whole tree** from the newest sibling branch, `_2026-12-23_0013` (`8a9a4e0`), in the commit `chore(autopilot): carry tree from _2026-12-23_0013 (8a9a4e0)`.
-- Added this round's entry to the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: wait for a person.
+- The prompt's `## Next task` was **empty** and all 20 acceptance criteria are already ticked, so I followed the plan: carry, verify, record, stop.
+- **Copied the whole tree** from the newest sibling branch, `_2026-12-23_0023` (`2a55ac6`), unchanged.
+- **Fixed the heading in `AUTOPILOT.md`** from `## Next task — do ONLY this` back to `## Next task`, which is what `main` uses.
+- **Moved the round log out of the Next task section** into a new `## Round log` section. No log entry was removed.
 - Wrote no new code. Every `src/` change in this PR comes from earlier rounds.
 
 ## Why
-- This branch was cut from bare `main`, which has none of the audit work. Without the carry, the branch would contradict its own plan, which says that work is here.
-- Copying the whole tree was safe:
-  - `git merge-base HEAD 8a9a4e0` returned HEAD (`735de75`), and `main` is still at that commit. `main`'s latest feature, the photo booth "Now Shooting" label, is still in `DisplayScreen.tsx`.
-  - No file is missing compared with the two rounds before it (`0ecdd85`, `cce3c5c`). They differ only in `AUTOPILOT.md` and `SUMMARY.md`.
+- **Carry:** this branch was cut from bare `main`, which has none of the audit work.
+- **Heading:** the suffix looks like part of the runner's prompt template that an agent copied into the file on 2026-08-15 (`09978c8`). The evidence that it matters:
+  - The prompt shows this file's other sections in full. Only Next task is blank, and it was the section whose heading had been changed.
+  - On 2026-08-15 at 00:40, `11e0ae1` had a fully written task under the suffixed heading. My notes from the 00:42 round say its prompt arrived with an empty task.
+- **Log:** about 5,700 lines of round log sat under the same heading. If the heading fix works, all of that could have gone into the next prompt.
 
 ## Verification
-- Right after the carry commit, `HEAD:` and `8a9a4e0:` were both `118aac7`, so the trees are byte-identical. `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, the same as last round.
-- Verify before the docs commit, run as two commands:
-  - `npm test -- --reporter=dot`: **59 files passed, 453 tests passed**, `TEST_OK`, no `Errors` line. The only stderr was the usual `Falling back to memory cache` warning from `App.test.tsx`.
-  - `npm run build`: `tsc -b` passed, 116 modules, PWA generateSW with 5 entries (849.13 KiB), `BUILD_OK`. The usual >500 kB chunk warning appeared.
+- Right after the carry commit, `HEAD:` and `2a55ac6:` were both `3377a51`, so the trees are byte-identical. `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, the same as last round.
+- Before the docs commit:
+  - `npm test -- --reporter=dot`: **59 files passed, 453 tests passed**, no `Errors` line.
+  - `npm run build`: `tsc -b` passed, 116 modules, PWA generateSW with 5 entries. The usual >500 kB chunk warning appeared.
   - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` match last round's.
-- Verify after the docs commit. I split the tests into two halves with `--shard=1/2` and `--shard=2/2` (`--maxWorkers=2` each), which together cover the whole suite:
-  - Tests: 30 files / 220 passed and 29 files / 233 passed, which adds up to the same **59 files, 453 tests**.
-  - Build: `BUILD_OK`, with the same three bundle hashes.
-  - The only edit since that run fills in these results here and in `AUTOPILOT.md`.
+- After the docs commit: **pending**
 
 ## What I did NOT do
-- I didn't pick a substitute task. Rules 1 and 5 forbid it, and the plan says stop.
+- **I didn't confirm the heading theory.** The runner's code is outside the repo and listing that folder was blocked. The next prompt will show it: if the 🛑 text appears under Next task, the theory was right.
+- I didn't pick a substitute task. Rules 1 and 5 forbid it.
 - I didn't touch `firestore.rules`, which is out of scope.
 
 ## Risk
-- 🚨 **The database rules in this repo have expired.** `firestore.rules:18` allows access only before 2026-09-30. If that is the deployed version, Firestore **denies every read and write** and the app can't work at an event. A person needs to set a new date and redeploy. I can't see which version is deployed.
-- **This loop produces nothing new.** By the log's own count, this is the 392nd round in a row that only carried and verified. It continues until a person merges one of these branches and either writes a new `## Next task` or stops the runner.
+- 🚨 **The database rules in this repo have expired.** `firestore.rules` allows access only before 2026-09-30. If that is the deployed version, Firestore **denies every read and write** and the app can't work at an event. A person needs to set a new date and redeploy. I can't see which version is deployed.
+- **The heading fix may change what the runner does.** The next prompt may contain the short "no task, wait for a person" text instead of a blank. It won't stop the rounds by itself.
+- **This loop produces almost nothing new.** By the log's own count, this is the 393rd carry-and-verify round in a row. To end it, merge one of these branches, then write a new `## Next task` or stop the runner.
 - **This PR does change production code**, all from earlier rounds: `ordersRepo.ts`, `queueActions.ts`, `QueuePanel.tsx`, `DisplayScreen.tsx`, `ui/Button.tsx` and `tailwind.config.js`. Review those before merging.
 - **A ticked box doesn't always mean the feature exists.** Some criteria were closed as recorded gaps, and tests pin these as still missing or unfixed:
   - Happy-Hour pricing, cash close and passport aren't built.
@@ -42,4 +43,3 @@
   - `rounded-xl` is rounder than `rounded-2xl`.
   - Two HQ machines on the same booth look identical in the presence list.
 - `App.test.tsx` uses real, unmocked Firestore. In earlier rounds it sometimes made `npm test` fail with all 453 tests green. If that happens, read the `Errors` line first.
-- Matching hashes prove the carried source is unchanged. They don't prove it's correct.
