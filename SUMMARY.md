@@ -1,43 +1,43 @@
-# SUMMARY — round `auto/Booth_Management_6_7/2026-12-22_0033`
+# SUMMARY — round `auto/Booth_Management_6_7/2026-12-23_0003`
+
+**No new work this round.** The project has no task an agent can pick up, and a person needs to choose what happens next (see Risk).
 
 ## What I did
-- The prompt's `## Next task` was **empty**, and all 20 acceptance criteria are already ticked. The plan on the newest branch says what to do in that case: carry, verify, record, stop. I didn't start a task.
-- **Copied the whole tree** from the newest sibling branch, `_2026-12-22_0023` (`95fdd8c`), in the commit `chore(autopilot): carry tree from _2026-12-22_0023 (95fdd8c)`. This branch was cut from bare `main`, so without the carry its PR would propose deleting every audit test and doc.
-- Added this round's entry to the top of the round log under `## Next task` in `AUTOPILOT.md`. I didn't change the instruction itself, because a person has to choose what happens next.
-- Changed nothing in `src/` and added no file to `docs/autopilot/`.
+- The prompt's `## Next task` was **empty**, and all 20 acceptance criteria are already ticked. For that case the plan on the newest branch says: carry, verify, record, stop. I didn't start a task.
+- **Copied the whole tree** from the newest sibling branch, `_2026-12-22_0033` (`cce3c5c`), in the commit `chore(autopilot): carry tree from _2026-12-22_0033 (cce3c5c)`.
+- Added this round's entry to the round log under `## Next task` in `AUTOPILOT.md`. The instruction itself is unchanged and still correct: wait for a person.
+- Wrote no new code. Every `src/` change in this PR comes from earlier rounds.
 
 ## Why
-- The one-command whole-tree carry (`git checkout 95fdd8c -- .`) was safe for two reasons:
-  - `git merge-base HEAD 95fdd8c` returned HEAD (`735de75`), so the source descends from this branch and already contains everything on `main`, including `main`'s photo-booth commit `0393bd8`.
-  - `git diff --numstat HEAD 95fdd8c` shows deleted lines only inside the known production fixes (`ordersRepo.ts`, `queueActions.ts`, `QueuePanel.tsx`, `DisplayScreen.tsx`, `ui/Button.tsx`) and `queueActions.test.ts`. No file is removed.
-- `95fdd8c` differs from the tip before it, `_2026-12-22_0013` (`7b08761`), only in `AUTOPILOT.md` and `SUMMARY.md`.
-- `main` is still at `735de75`, so the carry can't revert a new `main` commit. `main`'s `nowServingLabel` is still in `DisplayScreen.tsx` (2 occurrences).
+- This branch was cut from bare `main`, which has none of the audit work. Without the carry, the branch would contradict its own plan, which says that work is here.
+- Copying the whole tree was safe:
+  - `git merge-base HEAD cce3c5c` returned HEAD (`735de75`), and `main` is still at that commit, so nothing on `main` gets reverted.
+  - No file is missing compared with two earlier tips (`95fdd8c`, `83e95ff`).
+  - `95fdd8c` and `cce3c5c` differ only in `AUTOPILOT.md` and `SUMMARY.md`.
 
 ## Verification
-- Right after the carry commit:
-  - `git diff --cached --quiet 95fdd8c` printed `TREE_MATCH`.
-  - `HEAD:` = `901e986` = `95fdd8c:`, so the tree is byte-identical to the source.
-  - `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, the same as recent rounds. `main:src` = `5b6b233` is the control: the hash really does tell the two trees apart.
-- Anchored tick count in `AUTOPILOT.md`: 20 ticked (`^- \[x\]`).
-- I ran Verify before the docs commit as two separate unpiped commands:
-  - `npm test -- --reporter=dot` printed **Test Files 59 passed (59) · Tests 453 passed (453)** and `TEST_OK`. Its only stderr was the usual `Falling back to memory cache` warning from `App.test.tsx`. No `Errors` line appeared.
-  - `npm run build` passed `tsc -b`, built 116 modules, ran PWA v1.3.0 generateSW with 5 entries (849.13 KiB), and printed `BUILD_OK`. The usual >500 kB chunk warning also appeared.
-  - The bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` all match last round's.
-- I didn't re-run after the docs commit. It changes only `AUTOPILOT.md` and `SUMMARY.md`, neither of which is under `src/` or read by a test or the build.
+- Right after the carry commit, `HEAD:` and `cce3c5c:` were both `e4da43c`, so the trees are byte-identical. `HEAD:src` = `64301b9` and `HEAD:docs` = `ab2c756`, the same as last round.
+- Verify before the docs commit, run as two commands:
+  - `npm test -- --reporter=dot`: **59 files passed, 453 tests passed**, `TEST_OK`, no `Errors` line. The only stderr was the usual `Falling back to memory cache` warning from `App.test.tsx`.
+  - `npm run build`: `tsc -b` passed, 116 modules, PWA generateSW with 5 entries (849.13 KiB), `BUILD_OK`. The usual >500 kB chunk warning appeared.
+  - Bundle hashes `index-bTUIGpdg.css`, `index-CyVIMiFT.js` and `workbox-9c191d2f.js` match last round's.
+- Verify after the docs commit: **PENDING**
 
 ## What I did NOT do
-- I didn't start a task. Rule 1 forbids it, and the plan says stop.
-- I didn't touch `firestore.rules` because it's out of scope.
+- I didn't pick a substitute task. Rules 1 and 5 forbid it, and the plan says stop.
+- I didn't touch `firestore.rules`, which is out of scope.
 
 ## Risk
-- 🚨 **`firestore.rules:18` still reads `allow read, write: if request.time < timestamp.date(2026, 9, 30);`** (I read it again this round). That date has passed, so a deployed copy **denies every read and write**. A person needs to fix this before the system is used live again.
-- `main`'s `AUTOPILOT.md` is still the August version. Until one of these `auto/*` branches is merged, every round starts from bare `main` and has to carry again. This loop has now repeated for hundreds of rounds with no new work. A person should merge one branch and either write a new `## Next task` or stop the runner.
-- `App.test.tsx` uses an unmocked Firestore that opens real network connections. In earlier rounds it sometimes raised an `EnvironmentTeardownError`. If `npm test` exits non-zero with all 453 tests green, look at its `Errors` line first.
-- These gaps are pinned by tests and still unfixed:
+- 🚨 **The database rules have expired.** `firestore.rules:18` allows access only before 2026-09-30. If that is the deployed version, Firestore **denies every read and write** and the app can't work at an event. A person needs to set a new date and redeploy. I can't see which version is deployed.
+- **This loop produces nothing new.** By the log's own count, this is the 390th round in a row that only carried and verified. It continues until a person merges one of these branches and either writes a new `## Next task` or stops the runner.
+- **This PR does change production code**, all from earlier rounds: `ordersRepo.ts`, `queueActions.ts`, `QueuePanel.tsx`, `DisplayScreen.tsx`, `ui/Button.tsx` and `tailwind.config.js`. Review those before merging.
+- **A ticked box doesn't always mean the feature exists.** Some criteria were closed as recorded gaps, and tests pin these as still missing or unfixed:
+  - Happy-Hour pricing, cash close and passport aren't built.
+  - The donation thermometer has a number but no bar.
   - There's no export.
-  - Happy-Hour, cash-close and passport aren't built.
-  - The two-device write race (`idempotency E1`) is still open.
-  - PWA has `icons: []`, so the app can't be installed.
+  - Two devices can still write the same order at once (`idempotency E1`).
+  - The PWA has `icons: []`, so it can't be installed properly.
   - `rounded-xl` is rounder than `rounded-2xl`.
-  - HQ presence rows from two machines on the same booth look identical.
-- Matching hashes prove the carried source is *unchanged*. They don't prove it's *correct*.
+  - Two HQ machines on the same booth look identical in the presence list.
+- `App.test.tsx` uses real, unmocked Firestore. In earlier rounds it sometimes made `npm test` fail with all 453 tests green. If that happens, read the `Errors` line first.
+- Matching hashes prove the carried source is unchanged. They don't prove it's correct.
